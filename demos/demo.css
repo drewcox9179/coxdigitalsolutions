@@ -170,7 +170,7 @@ section.tight{padding:56px 0}
 .faq details{border-bottom:1px solid var(--line);padding:18px 0}
 .faq summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
 .faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--accent-ink,var(--accent))}
-.faq details[open] summary::after{content:"–"}
+.faq details[open] summary::after{content:"\2212"}
 .faq details p{color:var(--muted);margin:12px 0 0}
 
 /* contact */
@@ -222,3 +222,10 @@ section.tight{padding:56px 0}
   .hero{min-height:620px}
   .hero .wrap{padding:90px 0 110px}
 }
+
+/* Accessibility: skip link and visible keyboard focus */
+.skip{position:absolute;left:12px;top:-64px;z-index:3000;background:#111;color:#fff;padding:12px 18px;border-radius:99px;font:600 14px/1 system-ui,sans-serif;text-decoration:none}
+.skip:focus{top:12px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent-ink,var(--accent));outline-offset:3px;box-shadow:0 0 0 6px #fff}
+.cbar a:focus-visible{outline-color:#fff;box-shadow:none}
+.hero a:focus-visible,.hero .btn:focus-visible{outline-color:#fff;box-shadow:0 0 0 6px #111}

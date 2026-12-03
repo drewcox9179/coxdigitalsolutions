@@ -159,6 +159,7 @@
     main:focus { outline: none; }
     ::selection { background: var(--rust); color: #FFF8EF; }
     :focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; border-radius: 6px; }
+    .dark :focus-visible, .footer :focus-visible { outline-color: var(--rust-on-dark); }
 
     /* Grain */
     body::after {
@@ -700,6 +701,7 @@
     body.modal-open { overflow: hidden; }
     .form-status { display: none; font-size: 14px; color: var(--err); background: var(--err-bg); border: 1px solid var(--err-line); padding: 10px 14px; border-radius: 10px; }
     .helper-note { font-size: 13px; color: var(--ink-3); text-align: center; }
+    .helper-note a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 
     .form-success { display: none; text-align: center; padding: var(--s6) var(--s2) var(--s4); }
     .form-card.sent .form-success { display: block; animation: rise .6s var(--ease) both; }
@@ -726,7 +728,7 @@
     .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s7); padding-bottom: var(--s7); border-bottom: 1px solid var(--line-dark); }
     .footer .h2 { color: var(--on-dark); font-size: clamp(36px, 4.4vw, 58px); }
     .footer .h2 em { color: var(--rust-on-dark); }
-    .footer h4 { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-3); margin-bottom: var(--s4); }
+    .footer h3 { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-3); margin-bottom: var(--s4); }
     .footer ul { list-style: none; display: grid; gap: 0; }
     .footer ul a { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-dark); text-decoration: none; font-size: 15px; transition: color var(--dur-fast); }
     .footer ul a:hover { color: var(--rust-on-dark-hover); }
@@ -1296,7 +1298,7 @@
 
             <div class="f-group">
               <label for="clientName"><span class="q">01</span>Your name and business *</label>
-              <input type="text" name="Name_and_Business" id="clientName" placeholder="e.g., John Smith — Smith Concrete" autocomplete="name" required aria-describedby="clientName-err" />
+              <input type="text" name="Name_and_Business" id="clientName" placeholder="e.g., John Smith, Smith Concrete" autocomplete="name" required aria-describedby="clientName-err" />
               <small class="f-error" id="clientName-err" role="alert"></small>
             </div>
 
@@ -1318,14 +1320,14 @@
                 <label class="pill"><input type="radio" name="Package_Interest" value="Starter ($250)"><span>Starter<small>$250 &middot; one page</small></span></label>
                 <label class="pill"><input type="radio" name="Package_Interest" value="Growth ($350 - Most Popular)" checked><span>Growth <small>$350 &middot; most popular</small></span></label>
                 <label class="pill"><input type="radio" name="Package_Interest" value="Pro Lead-Gen ($550)"><span>Pro<small>$550 &middot; biggest site</small></span></label>
-                <label class="pill"><input type="radio" name="Package_Interest" value="Not Sure Yet — Show Me Options"><span>Not sure yet<small>Show me options</small></span></label>
+                <label class="pill"><input type="radio" name="Package_Interest" value="Not Sure Yet, Show Me Options"><span>Not sure yet<small>Show me options</small></span></label>
               </div>
             </fieldset>
 
             <div class="submit-area">
               <button type="submit" class="btn btn-primary btn-block btn-submit-main" id="submitBtn">Send it to Drew <span class="arr" aria-hidden="true">&rarr;</span></button>
               <div class="form-status" id="formStatus" role="alert">Something went wrong sending your form. Please try again, text me at (601) 996-9179, or email <a href="mailto:drewcox9179@gmail.com">drewcox9179@gmail.com</a>.</div>
-              <div class="helper-note">No spam and no obligation. This goes straight to me, Drew.</div>
+              <div class="helper-note">No spam and no obligation. This goes straight to me, Drew. <a href="privacy.html">How I use this info</a>.</div>
             </div>
           </form>
 
@@ -1360,16 +1362,17 @@
           <p class="h2" style="margin-top:28px">Built in McComb, <em>for businesses anywhere.</em></p>
         </div>
         <div>
-          <h4>Get in touch</h4>
+          <h3>Get in touch</h3>
           <ul>
             <li><a data-phone="sms" href="sms:+16019969179">Text (601) 996-9179</a></li>
             <li><a data-phone="tel" href="tel:+16019969179">Call (601) 996-9179</a></li>
             <li><a href="mailto:drewcox9179@gmail.com">drewcox9179@gmail.com</a></li>
             <li><a href="#preview-sec">Get a free preview</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
           </ul>
         </div>
         <div>
-          <h4>Explore</h4>
+          <h3>Explore</h3>
           <ul>
             <li><a href="#work">Client work</a></li>
             <li><a href="#concepts">Example sites</a></li>
@@ -1421,7 +1424,7 @@
       <div class="f-row">
         <div class="f-group">
           <label for="obName">Your Name &amp; Business Name *</label>
-          <input type="text" id="obName" name="Name_and_Business" placeholder="e.g., John Smith — Smith Concrete" required aria-describedby="obName-err" />
+          <input type="text" id="obName" name="Name_and_Business" placeholder="e.g., John Smith, Smith Concrete" required aria-describedby="obName-err" />
               <small class="f-error" id="obName-err" role="alert"></small>
         </div>
         <div class="f-group">
@@ -1444,7 +1447,7 @@
           <option value="Bold & rugged">Bold &amp; rugged</option>
           <option value="Bright & friendly">Bright &amp; friendly</option>
           <option value="Dark & premium">Dark &amp; premium</option>
-          <option value="Not sure — your call">Not sure — your call</option>
+          <option value="Not sure, your call">Not sure, your call</option>
         </select>
       </div>
 
